@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanSat Mission Control</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/3f10fc879c.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <h1>CanSat Mission Control</h1>
+        <div class="mission-status">Mission Active</div>
+    </header>
+
+    <div class="container">
+        <div class="left-panel">
+            <div class="top-panel">
+                <h2 class="panel-title">Mission Data</h2>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-label">Mission Time</div>
+                        <div class="data-value" id="mission-time">00:00:00</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Altitude</div>
+                        <div class="data-value" id="altitude">0<span class="data-unit">m</span></div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">GPS Latitude</div>
+                        <div class="data-value" id="gps-lat">0.000000°</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">GPS Longitude</div>
+                        <div class="data-value" id="gps-lon">0.000000°</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Velocity</div>
+                        <div class="data-value" id="velocity">0<span class="data-unit">m/s</span></div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Battery</div>
+                        <div class="data-value status-online" id="battery">100<span class="data-unit">%</span></div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Signal Strength</div>
+                        <div class="data-value status-online" id="signal">-75<span class="data-unit">dBm</span></div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Status</div>
+                        <div class="data-value status-online" id="status">ACTIVE</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-panel">
+                <h2 class="panel-title">Sensor Monitoring</h2>
+                <div class="charts-container">
+                    <div class="chart-wrapper">
+                        <div class="chart-title">Internal Temperature (°C)</div>
+                        <div class="chart-canvas">
+                            <canvas id="temperatureChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <div class="chart-title">Internal Pressure (hPa)</div>
+                        <div class="chart-canvas">
+                            <canvas id="pressureChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-upper-panel">
+            <div class="right-panel">
+                <div class="info">
+                    <p>Cansat 3D model</p>
+                </div>
+                <model-viewer id="modelo" src="./cansat.glb" camera-controls shadow-intensity="0.5" auto-rotate></model-viewer>
+            </div>
+
+            <div class="contact-info">
+                <div class="presentacion">
+                    <p>Made by Contreras Robles Iñaki</p><br>
+                    <p>Aerospace Engineer</p>
+                </div>
+                <div class="icons">
+                    <a href="https://www.linkedin.com/in/i%C3%B1aki-contreras-robles-526154244/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/ICR343py" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.upwork.com/freelancers/~01c4b8f5aab34dd910" target="_blank"><i class="fa-brands fa-square-upwork"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="code.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</body>
+</html>
